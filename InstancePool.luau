@@ -157,7 +157,9 @@ function InstancePool:LinkInstancesToPoolLife(instance : Instance)
 	end
 
 	table.insert(self.links,
-		instance.Destroying:Once(self.Destroy)
+		instance.Destroying:Once(function()
+			self:Destroy()
+		end)
 	)
 end
 
