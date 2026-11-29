@@ -1,0 +1,13 @@
+[package]
+name = "clanbob/instance-pool"
+description = "Instance pooling for Roblox Luau, with idle expiry, acquire/return hooks and keyed pools"
+version = "0.1.0"
+license = "MIT"
+authors = ["TheRoyalDrew"]
+realm = "shared"
+registry = "https://github.com/UpliftGames/wally-index"
+repository = "https://github.com/clanbob/Roblox-Luau-InstancePool"
+exclude = [".github"]
+
+[dependencies]
+Thread = "clanbob/thread-pool@0.1.0"

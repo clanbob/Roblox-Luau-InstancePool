@@ -37,7 +37,7 @@
 ]]
 
 
-local Signal = require(game.ReplicatedStorage.EventHandlers.GoodSignal)
+local Signal = require(script.GoodSignal)
 
 local InstancePool = {}
 InstancePool.__index = InstancePool

@@ -7,15 +7,26 @@
 
 ---
 
-## Dependency
+## Install
 
-InstancePool uses [GoodSignal](https://devforum.roblox.com/t/lua-signal-class-comparison-optimal-goodsignal-class/1387063) (by stravant) for `ListenToAcquire` and `ListenToReturn`. It is required at this path:
+### Wally
 
-```luau
-local Signal = require(game.ReplicatedStorage.EventHandlers.GoodSignal)
+```toml
+[dependencies]
+InstancePool = "clanbob/instance-pool@0.1.0"
 ```
 
-Put GoodSignal there, or change that line to wherever you keep it.
+```luau
+local InstancePool = require(ReplicatedStorage.Packages.InstancePool)
+```
+
+### Rojo or by hand
+
+Sync this repo with Rojo (`default.project.json` builds a ModuleScript named `InstancePool` with `GoodSignal` inside it) or recreate that layout by hand. Then put the [Thread](https://github.com/clanbob/Luau-Thread-Pool) module **next to** `InstancePool` under the name `Thread`.
+
+### Bundled GoodSignal
+
+`src/GoodSignal.luau` is a modified copy of [GoodSignal](https://devforum.roblox.com/t/lua-signal-class-comparison-optimal-goodsignal-class/1387063) by stravant (MIT), used for `ListenToAcquire` and `ListenToReturn`. It runs handlers on the Thread pool and adds `Signal:Destroy()` and `Signal:FireDefered()`.
 
 ---
 
@@ -92,6 +103,10 @@ end)
 - Returned instances are unparented (`Parent = nil`).
 - Don't use an instance while it is in the pool, and don't destroy it yourself; return it instead.
 - Instances already handed out are not tracked. `Clear` and `Destroy` only affect instances in the pool.
+
+## License
+
+MIT. See `LICENSE`. The bundled GoodSignal is MIT-licensed by stravant.
 
 ## Author
 
